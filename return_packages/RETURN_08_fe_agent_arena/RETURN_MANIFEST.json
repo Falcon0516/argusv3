@@ -1,0 +1,38 @@
+{
+ "agent": "08",
+ "name": "fe_agent_arena",
+ "new": [
+  "dashboard/src/components/agents/arena/AgentArena.tsx",
+  "dashboard/src/components/agents/arena/AgentAvatarCard.tsx",
+  "dashboard/src/components/agents/arena/CameraLane.tsx",
+  "dashboard/src/components/agents/arena/PipelineStageBar.tsx",
+  "dashboard/src/components/agents/arena/SearchOpsLane.tsx",
+  "dashboard/src/components/agents/arena/_dev_fixtures/ArenaPreview.tsx",
+  "dashboard/src/components/agents/arena/_dev_fixtures/fixtures.ts",
+  "dashboard/src/components/agents/arena/useExitTransition.ts",
+  "dashboard/src/components/agents/arena/useSecondTick.ts",
+  "dashboard/src/lib/arena/activity.ts",
+  "dashboard/src/lib/arena/characters.ts",
+  "dashboard/src/lib/arena/index.ts",
+  "dashboard/src/lib/arena/thought.ts"
+ ],
+ "modified": [
+  "dashboard/src/app/page.tsx"
+ ],
+ "sha256": {
+  "dashboard/src/app/page.tsx": "f1d14667a91c297dab5704491ca94b02e2563414a12027ce7d48159978916f1c",
+  "dashboard/src/components/agents/arena/AgentArena.tsx": "4a46e4710cc7ed7e5db28a86c064ffb6a1ff6bcb613dfaa6f08ccdcbc7a7b1b9",
+  "dashboard/src/components/agents/arena/AgentAvatarCard.tsx": "2c16fc786c28227e3305b1c0fcedb5c9564b10bdd8d27945aaa9139819949ba7",
+  "dashboard/src/components/agents/arena/CameraLane.tsx": "2d30df8c3708c70f7891d295ed3fd49426c87072b0b38d54f9c1bb082f5cce4f",
+  "dashboard/src/components/agents/arena/PipelineStageBar.tsx": "8c496900de640afe93b04552bd17876b7dd55441f7038739a8f1049557d76c6d",
+  "dashboard/src/components/agents/arena/SearchOpsLane.tsx": "8182970201c5d06c4832801f9b551a6812073db0f298fcf53d827935110163ed",
+  "dashboard/src/components/agents/arena/_dev_fixtures/ArenaPreview.tsx": "5794e7115bc2c1fda3a353c2d69b1732caa40738b400ef0cc24396b16f0e5e92",
+  "dashboard/src/components/agents/arena/_dev_fixtures/fixtures.ts": "4ae536bacc3dac624bb3da488b07e868f1ab3ce8541a00352e96c2ba1d4a0c04",
+  "dashboard/src/components/agents/arena/useExitTransition.ts": "fb4ba55a3dd3e85ce02dfd522d2cbe46fefab24acfe48b7d2e1db521279874c6",
+  "dashboard/src/components/agents/arena/useSecondTick.ts": "afe18625aea86d03091f30886c8c992f3484cd400f3a05b4ed14de336c387ca1",
+  "dashboard/src/lib/arena/activity.ts": "cacf056a08ed206e8b226941fb105d6adfd600f664debc036fb4198921de42ee",
+  "dashboard/src/lib/arena/characters.ts": "fa466f753d2d292ce16c83a4643809374f6605b580372be093af4555407fe460",
+  "dashboard/src/lib/arena/index.ts": "3e7bd9b8c0eb047680fff3eb9c601851102186df8ebc335dfc5e9bc1d0c41bc1",
+  "dashboard/src/lib/arena/thought.ts": "6c4733799bdd9fca73a4c43e57b70e282ecda9b1833399ed9b7424529f9116aa"
+ }
+}

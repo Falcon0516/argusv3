@@ -1,0 +1,14 @@
+{
+ "agent": "05",
+ "name": "live_search_flow",
+ "new": [
+  "live-vlm-webui/tests/unit/test_live_search_flow.py"
+ ],
+ "modified": [
+  "live-vlm-webui/src/live_vlm_webui/argus/live_search.py"
+ ],
+ "sha256": {
+  "live-vlm-webui/src/live_vlm_webui/argus/live_search.py": "ee1ef9aec99bc6d0d07c620a56331f5f58175fdc4e76a7863e2a239b5abf57eb",
+  "live-vlm-webui/tests/unit/test_live_search_flow.py": "25915cab882f6a4f39a0b0858b7f6c7ac13230a4b3f9d7027f64c84d387ad699"
+ }
+}

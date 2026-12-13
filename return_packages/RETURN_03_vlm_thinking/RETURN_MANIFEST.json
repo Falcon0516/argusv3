@@ -1,0 +1,16 @@
+{
+ "agent": "03",
+ "name": "vlm_thinking",
+ "new": [
+  "live-vlm-webui/tests/unit/test_vlm_thinking.py"
+ ],
+ "modified": [
+  "live-vlm-webui/src/live_vlm_webui/argus/demo_prompts.py",
+  "live-vlm-webui/src/live_vlm_webui/argus/vlm/key_router.py"
+ ],
+ "sha256": {
+  "live-vlm-webui/src/live_vlm_webui/argus/demo_prompts.py": "9888c6aefbc0b6f608b97a42860033890763b4287d970baf0061f5d88721f6fe",
+  "live-vlm-webui/src/live_vlm_webui/argus/vlm/key_router.py": "6553254a830746103fd3729bdd4cd88817518c5e35e260f3baef1e9ae9d86dd7",
+  "live-vlm-webui/tests/unit/test_vlm_thinking.py": "3181ab56a99605e783aaf22896f01afb27f94502b48665e1832c4a9a55e18a19"
+ }
+}

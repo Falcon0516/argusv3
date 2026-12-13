@@ -1,0 +1,14 @@
+{
+ "agent": "02",
+ "name": "pool_lifecycle",
+ "new": [
+  "live-vlm-webui/tests/unit/test_pool_events.py"
+ ],
+ "modified": [
+  "live-vlm-webui/src/live_vlm_webui/argus/pool.py"
+ ],
+ "sha256": {
+  "live-vlm-webui/src/live_vlm_webui/argus/pool.py": "f9d0108754264cae63f7cf371d816c4ce0d64de9a670f2db0ca4808c9cb05631",
+  "live-vlm-webui/tests/unit/test_pool_events.py": "c5966d9f82e18b6e65dd79dc3727be2507d802d7845858aaae3b5cb00ab6c435"
+ }
+}

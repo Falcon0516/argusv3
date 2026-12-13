@@ -1,0 +1,40 @@
+{
+ "agent": "10",
+ "name": "fe_live_workflow",
+ "new": [
+  "dashboard/src/components/agents/workflow/FlowTrace.tsx",
+  "dashboard/src/components/agents/workflow/GraphEdge.tsx",
+  "dashboard/src/components/agents/workflow/GraphNode.tsx",
+  "dashboard/src/components/agents/workflow/LiveWorkflowGraph.tsx",
+  "dashboard/src/components/agents/workflow/SearchReasoningPanel.tsx",
+  "dashboard/src/components/agents/workflow/TraceRow.tsx",
+  "dashboard/src/lib/workflow/eventToEdges.ts",
+  "dashboard/src/lib/workflow/filterStore.ts",
+  "dashboard/src/lib/workflow/graph.ts",
+  "dashboard/src/lib/workflow/index.ts",
+  "dashboard/src/lib/workflow/nodeStats.ts",
+  "dashboard/src/lib/workflow/stages.ts",
+  "dashboard/src/lib/workflow/summarize.ts",
+  "dashboard/src/lib/workflow/useReducedMotion.ts"
+ ],
+ "modified": [
+  "dashboard/src/app/investigate/page.tsx"
+ ],
+ "sha256": {
+  "dashboard/src/app/investigate/page.tsx": "27f23f02a06210db5bdf3318e8f7d148781c43cfff45a4cfad9896ec4427e2dc",
+  "dashboard/src/components/agents/workflow/FlowTrace.tsx": "7ca65231fadeac073c13d722e7a408be8d8c733ca10c92e2489065202873101d",
+  "dashboard/src/components/agents/workflow/GraphEdge.tsx": "c70619fb74daba81574868a9e1d21947af574ae1b891257e882c562783b520fe",
+  "dashboard/src/components/agents/workflow/GraphNode.tsx": "62fe330083b3ccd05f334df85f8d2d161f1897d87247301c905ac79b3ee17a9c",
+  "dashboard/src/components/agents/workflow/LiveWorkflowGraph.tsx": "a4765a38e914f79b950b6d950ec3139492b12302eb31d4b5ddfabec516e4e5d9",
+  "dashboard/src/components/agents/workflow/SearchReasoningPanel.tsx": "989092febac941dfc79f370c3422eec41f2dbc9803d8e6c1dbd58b55fb4dd7dc",
+  "dashboard/src/components/agents/workflow/TraceRow.tsx": "e2247400340c999d0bb51dd2787b59871214aa5ec70f19bbefd1c8ab9744d374",
+  "dashboard/src/lib/workflow/eventToEdges.ts": "7108eb5d5ca2362d076af566c93070886f7ba1c3d73fd43cb89074f91d7cdf6e",
+  "dashboard/src/lib/workflow/filterStore.ts": "c7d9a32e268d0869b75ba8f37cb54651cdf5f6c27ca6f8f6b0352f5772bedb6a",
+  "dashboard/src/lib/workflow/graph.ts": "47c0b1f15a95a879cbaf179fde209f8f87a8d45a6d675e19afd6b6b76525cbd3",
+  "dashboard/src/lib/workflow/index.ts": "66f4363d8c9f679b6fe49572bacae6a4bd0b173c1dc06610bfce6c04f38a0162",
+  "dashboard/src/lib/workflow/nodeStats.ts": "2cc9974e6ad83d93d5365f80a4df30d861bc0f5dc4ac3df1a6b5f9f55632a381",
+  "dashboard/src/lib/workflow/stages.ts": "5f7eb3dfd57d52ca54c5056e283c19769771938671fd9ec336901199acdd458d",
+  "dashboard/src/lib/workflow/summarize.ts": "4f95aba5169264da266cc7d6d3af8be1b78971e0a4b86eca9f66cd96fba52c4b",
+  "dashboard/src/lib/workflow/useReducedMotion.ts": "0fec97c91d679caa4f3a7c3f8d5dadff718e4e1b67cfdcd13e91f1218b01c718"
+ }
+}

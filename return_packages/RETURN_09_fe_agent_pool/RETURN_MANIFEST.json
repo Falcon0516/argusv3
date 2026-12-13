@@ -1,0 +1,30 @@
+{
+ "agent": "09",
+ "name": "fe_agent_pool",
+ "new": [
+  "dashboard/src/components/agents/pool/AgentPoolVisualizer.tsx",
+  "dashboard/src/components/agents/pool/MemoryPressureMeter.tsx",
+  "dashboard/src/components/agents/pool/PoolBay.tsx",
+  "dashboard/src/components/agents/pool/PoolQueueStrip.tsx",
+  "dashboard/src/components/agents/pool/TransitionTimeline.tsx",
+  "dashboard/src/components/agents/pool/_dev_fixtures/check.ts",
+  "dashboard/src/components/agents/pool/_dev_fixtures/render.tsx",
+  "dashboard/src/components/agents/pool/_dev_fixtures/replay.ts",
+  "dashboard/src/lib/pool/choreography.ts"
+ ],
+ "modified": [
+  "dashboard/src/app/system/page.tsx"
+ ],
+ "sha256": {
+  "dashboard/src/app/system/page.tsx": "7078410042a22a0917550af98f4a90e58d568209481a28f5c7191d2f02e248c8",
+  "dashboard/src/components/agents/pool/AgentPoolVisualizer.tsx": "2e1b6d4ff6e7e1521b12fef94852d604eb87396af912aab59a7ecc2debf7c627",
+  "dashboard/src/components/agents/pool/MemoryPressureMeter.tsx": "3fd6c8709fd2112d81d7cf4e7bd4c9a28f994822951c26aa9c6ad4d3b6cb1883",
+  "dashboard/src/components/agents/pool/PoolBay.tsx": "1c666a0fca49c4a8bf75a53c196df590c92c872658e486d8e0b706d5f6af984f",
+  "dashboard/src/components/agents/pool/PoolQueueStrip.tsx": "41a3008562c14573f81b9f6220ffe9d0931ffa1f4032643ccf8252099a00c5f9",
+  "dashboard/src/components/agents/pool/TransitionTimeline.tsx": "170805c874a531a5bd06fbc9af1301483acb0dae4dbf62cd9bff9ce734fce1f5",
+  "dashboard/src/components/agents/pool/_dev_fixtures/check.ts": "df61c919ba30478da247edd92f546174ad1ae1314747feb9232e94658be167e8",
+  "dashboard/src/components/agents/pool/_dev_fixtures/render.tsx": "ee43d294332f444a50c1db4835869ffabafccc9bbd4ae1d3544d640d66f8b494",
+  "dashboard/src/components/agents/pool/_dev_fixtures/replay.ts": "a0e6ddcbca2c3e7f6fcc46e0d3860f6ec906c149de54de360cdd0a7615bdf29b",
+  "dashboard/src/lib/pool/choreography.ts": "1d59f37d06bf7774e9c6960afb7b3db129eafbf50323f0664fc243c755fe315d"
+ }
+}

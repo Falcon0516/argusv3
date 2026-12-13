@@ -1,0 +1,36 @@
+{
+ "agent": "07",
+ "name": "fe_theme_shell",
+ "new": [
+  "dashboard/src/app/agents/layout.tsx",
+  "dashboard/src/app/agents/loading.tsx",
+  "dashboard/src/app/agents/page.tsx",
+  "dashboard/src/components/agents/ui/GlowPanel.tsx",
+  "dashboard/src/components/agents/ui/LiveDot.tsx",
+  "dashboard/src/components/agents/ui/SectionHeader.tsx",
+  "dashboard/src/components/agents/ui/StatusPill.tsx",
+  "dashboard/src/components/agents/ui/ThoughtBubble.tsx",
+  "dashboard/src/components/agents/ui/index.ts"
+ ],
+ "modified": [
+  "dashboard/src/app/globals.css",
+  "dashboard/src/app/layout.tsx",
+  "dashboard/src/components/TopNav.tsx",
+  "dashboard/tailwind.config.ts"
+ ],
+ "sha256": {
+  "dashboard/src/app/agents/layout.tsx": "18dd1e5152e87f61f9302d83c2b62884fa05eda6e97eaa3fb5eb4eb37c496351",
+  "dashboard/src/app/agents/loading.tsx": "1524d9e01553ab611bd2deec7eb7a008309da28acdc0da2519727fb99147c9a4",
+  "dashboard/src/app/agents/page.tsx": "8647c24acfb22472d6b52a460e24b029f5a80ae9a82c40bbf408cd3fb46af0f0",
+  "dashboard/src/app/globals.css": "a38bf9dc2d6b80de4bc47a8ccb8f8f0cf28c9d5601cf4fbd684e38925ec34b49",
+  "dashboard/src/app/layout.tsx": "d7dab70077eb099bff5e34215ad06ad4a584f507de6f8b35a9646ee001878bf1",
+  "dashboard/src/components/TopNav.tsx": "bf4406164960dac1fb90d15847ece021ebc7fd1054d201e3988f9ead0ad4f563",
+  "dashboard/src/components/agents/ui/GlowPanel.tsx": "40df7e8d33dd12838e13017766e29175dc67129732e3b399e8922f9cbc69a5ab",
+  "dashboard/src/components/agents/ui/LiveDot.tsx": "6c4daa6ac7cc3b187ce7fc60f302637c25bac5edf86267fc824593b57c89a504",
+  "dashboard/src/components/agents/ui/SectionHeader.tsx": "60169fbf1c38c391bfb8bb899e3d6e15608cebe2e13d72692d5344e9d98c0b40",
+  "dashboard/src/components/agents/ui/StatusPill.tsx": "2eeab2991c00193b0a17db80d6271879868bab7d08f3ba6789d95aa23793b2d9",
+  "dashboard/src/components/agents/ui/ThoughtBubble.tsx": "aeee49231ebf4c3fc8ccf83e27f567ae0187d4c6ba68e24690d5169401df58db",
+  "dashboard/src/components/agents/ui/index.ts": "f14313856bd0d2e87a470706c835657b260569f6da796760aba37387ed13c996",
+  "dashboard/tailwind.config.ts": "9b06ef7fa151fef7b1ac6b32d78ce511f9442e9822d974e1cd6c499c4832f50b"
+ }
+}

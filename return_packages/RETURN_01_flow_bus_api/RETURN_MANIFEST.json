@@ -1,0 +1,18 @@
+{
+ "agent": "01",
+ "name": "flow_bus_api",
+ "new": [
+  "live-vlm-webui/src/live_vlm_webui/argus/agent_flow.py",
+  "live-vlm-webui/src/live_vlm_webui/argus/model_catalog.py",
+  "live-vlm-webui/tests/unit/test_agent_flow_api.py"
+ ],
+ "modified": [
+  "live-vlm-webui/src/live_vlm_webui/argus/api_server.py"
+ ],
+ "sha256": {
+  "live-vlm-webui/src/live_vlm_webui/argus/agent_flow.py": "d2cc17a26b278297dd94a91a4aee3a471c304d165d88fbb7be41d2e5ea54526e",
+  "live-vlm-webui/src/live_vlm_webui/argus/api_server.py": "47c368c85b835fac449af79b78cca801fe8762fe7c275b04b305a1e61ceacec6",
+  "live-vlm-webui/src/live_vlm_webui/argus/model_catalog.py": "f2426af577487f65b0e906068ed9745f0ec80d2419763ec7ce8273422dac47ec",
+  "live-vlm-webui/tests/unit/test_agent_flow_api.py": "9268838dd2c9438c55e39388b3e56bcc03e1084d61088cad69e5abe5486b38f4"
+ }
+}

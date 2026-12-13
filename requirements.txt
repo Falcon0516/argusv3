@@ -1,0 +1,6 @@
+# Project ARGUS v3 — Complete Python Requirements
+# Recommended: python3.12 -m venv live-vlm-webui/.venv && source live-vlm-webui/.venv/bin/activate
+# Then: pip install -r requirements.txt
+
+-r live-vlm-webui/requirements.txt
+-r whatsapp_feature/requirements.txt

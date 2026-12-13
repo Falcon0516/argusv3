@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+twilio
+groq
+requests
+python-dotenv
+python-multipart
+httpx<0.28.0

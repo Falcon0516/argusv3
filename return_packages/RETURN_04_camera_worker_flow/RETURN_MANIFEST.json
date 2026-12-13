@@ -1,0 +1,14 @@
+{
+ "agent": "04",
+ "name": "camera_worker_flow",
+ "new": [
+  "live-vlm-webui/tests/unit/test_camera_worker_flow.py"
+ ],
+ "modified": [
+  "live-vlm-webui/src/live_vlm_webui/argus/camera_worker.py"
+ ],
+ "sha256": {
+  "live-vlm-webui/src/live_vlm_webui/argus/camera_worker.py": "fe463c86fe463a52df37c1e14d89c979a29b7339b691cde7fefb77fbf47f1e6a",
+  "live-vlm-webui/tests/unit/test_camera_worker_flow.py": "527885bd4b25ac3c0a58d877be0f292d8216cdadd58c47dd6b56a95e2c967a1c"
+ }
+}

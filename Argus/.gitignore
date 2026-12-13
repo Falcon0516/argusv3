@@ -1,0 +1,10 @@
+venv/
+.venv/
+env/
+.env
+__pycache__/
+*.pyc
+.DS_Store
+captures/
+alerts/
+deep-person-reid/

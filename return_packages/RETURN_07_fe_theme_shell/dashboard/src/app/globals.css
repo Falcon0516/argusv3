@@ -1,0 +1,396 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   ARGUS CONTROL ROOM — design tokens (CONTRACT §4.3 / UX_DIRECTION §1)
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+
+  --argus-bg: #0b1020;
+  --argus-panel: #111a2e;
+  --argus-panel2: #0f1729;
+  --argus-line: #1e2b47;
+  --argus-text: #e6f1ff;
+  --argus-muted: #8aa0c0;
+  --argus-cyan: #22d3ee;
+  --argus-violet: #8b5cf6;
+  --argus-amber: #f59e0b;
+  --argus-red: #ef4444;
+  --argus-green: #22c55e;
+}
+
+body {
+  background-color: var(--argus-bg);
+  color: #f1f5f9;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+dialog::backdrop {
+  background-color: rgba(2, 6, 23, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ==========================================================================
+   KEYFRAMES (top level so they are always emitted)
+   Animate transform / opacity (+ filter / clip-path / stroke-dashoffset where
+   that is the only way to get the look).
+   ========================================================================== */
+@keyframes argus-float {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-4px); }
+}
+
+@keyframes argus-bubble-pop {
+  0%   { opacity: 0; transform: scale(0.6) translateY(6px); }
+  60%  { opacity: 1; transform: scale(1.05) translateY(0); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes argus-thinking-dot {
+  0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+  40%           { opacity: 1;    transform: translateY(-3px); }
+}
+
+@keyframes argus-thinking-text {
+  0%   { content: "."; }
+  33%  { content: ".."; }
+  66%  { content: "..."; }
+  100% { content: "."; }
+}
+
+/* scale 0.6 -> 1 with a vertical light-column reveal (500 ms) */
+@keyframes argus-spawn {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+    clip-path: inset(100% 0 0 0);
+    filter: brightness(3) saturate(0.4) drop-shadow(0 0 14px var(--argus-spawn-color, #22d3ee));
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.04);
+    clip-path: inset(0 0 0 0);
+    filter: brightness(1.8) saturate(0.8) drop-shadow(0 0 18px var(--argus-spawn-color, #22d3ee));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    clip-path: inset(-60px -60px -60px -60px);
+    filter: brightness(1) saturate(1) drop-shadow(0 0 0 transparent);
+  }
+}
+
+/* shake -> desaturate -> fade/scale-down with a stepped, pixel-dissolve tail (700 ms) */
+@keyframes argus-evict {
+  0%   { opacity: 1; transform: translateX(0) scale(1); filter: none; }
+  6%   { transform: translateX(-4px) scale(1); }
+  12%  { transform: translateX(4px) scale(1); }
+  18%  { transform: translateX(-3px) scale(1); }
+  24%  { transform: translateX(3px) scale(1); }
+  30%  {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    filter: grayscale(0.6) contrast(1.1);
+    animation-timing-function: steps(7, end);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(0) scale(0.72);
+    filter: grayscale(1) contrast(1.6) brightness(0.8);
+  }
+}
+
+/* horizontal scan line sweeping bottom -> top (the overlay box moves up; its own
+   bottom edge carries the line + a glow trail above it) */
+@keyframes argus-load-scan {
+  0%   { transform: translateY(0);     opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(-100%); opacity: 0; }
+}
+
+@keyframes argus-slot-glow {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 1; }
+}
+
+@keyframes argus-alert-shake {
+  0%, 100% { transform: translateX(0); }
+  15%      { transform: translateX(-5px) rotate(-0.6deg); }
+  30%      { transform: translateX(5px) rotate(0.6deg); }
+  45%      { transform: translateX(-4px); }
+  60%      { transform: translateX(4px); }
+  75%      { transform: translateX(-2px); }
+  90%      { transform: translateX(2px); }
+}
+
+@keyframes argus-flow-dash {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: calc(var(--argus-dash-period, 14) * -1); }
+}
+
+/* packet: translates between CSS-variable endpoints and fades in/out.
+   If the circle is driven by <animateMotion> instead, leave the vars at 0 and
+   this class only contributes the fade/glow pulse. */
+@keyframes argus-pulse-packet {
+  0% {
+    opacity: 0;
+    transform: translate(var(--argus-pkt-x0, 0px), var(--argus-pkt-y0, 0px)) scale(0.6);
+  }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(var(--argus-pkt-x1, 0px), var(--argus-pkt-y1, 0px)) scale(1);
+  }
+}
+
+@keyframes argus-stamp-in {
+  0%   { opacity: 0; transform: scale(2.4) rotate(calc(var(--argus-stamp-rot, -8deg) - 14deg)); }
+  55%  { opacity: 1; transform: scale(0.92) rotate(var(--argus-stamp-rot, -8deg)); }
+  75%  { transform: scale(1.04) rotate(var(--argus-stamp-rot, -8deg)); }
+  100% { opacity: 1; transform: scale(1) rotate(var(--argus-stamp-rot, -8deg)); }
+}
+
+/* ==========================================================================
+   COMPONENT-LAYER CLASSES (Tailwind utilities such as `absolute` still win)
+   ========================================================================== */
+@layer components {
+  /* ---- panels / surfaces ------------------------------------------------ */
+  .argus-panel {
+    --argus-accent: var(--argus-cyan);
+    background-color: var(--argus-panel);
+    border: 1px solid var(--argus-line);
+    border-radius: 12px;
+    box-shadow:
+      inset 0 0 28px -14px var(--argus-accent),
+      0 1px 0 rgba(255, 255, 255, 0.02);
+  }
+
+  .argus-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(138, 160, 192, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(138, 160, 192, 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: -1px -1px;
+  }
+
+  .argus-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--argus-line) transparent;
+  }
+  .argus-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+  .argus-scroll::-webkit-scrollbar-track { background: transparent; }
+  .argus-scroll::-webkit-scrollbar-thumb {
+    background-color: var(--argus-line);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  .argus-scroll::-webkit-scrollbar-thumb:hover { background-color: #2b3d63; }
+
+  .argus-glow-cyan   { --argus-accent: var(--argus-cyan);   border-color: rgba(34, 211, 238, 0.45);  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.12), 0 0 22px -6px rgba(34, 211, 238, 0.55),  inset 0 0 28px -14px rgba(34, 211, 238, 0.7); }
+  .argus-glow-violet { --argus-accent: var(--argus-violet); border-color: rgba(139, 92, 246, 0.45);  box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.12), 0 0 22px -6px rgba(139, 92, 246, 0.55),  inset 0 0 28px -14px rgba(139, 92, 246, 0.7); }
+  .argus-glow-amber  { --argus-accent: var(--argus-amber);  border-color: rgba(245, 158, 11, 0.45);  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.12), 0 0 22px -6px rgba(245, 158, 11, 0.55),  inset 0 0 28px -14px rgba(245, 158, 11, 0.7); }
+  .argus-glow-red    { --argus-accent: var(--argus-red);    border-color: rgba(239, 68, 68, 0.5);    box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.14),  0 0 22px -6px rgba(239, 68, 68, 0.6),    inset 0 0 28px -14px rgba(239, 68, 68, 0.7); }
+  .argus-glow-green  { --argus-accent: var(--argus-green);  border-color: rgba(34, 197, 94, 0.45);  box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.12),  0 0 22px -6px rgba(34, 197, 94, 0.55),   inset 0 0 28px -14px rgba(34, 197, 94, 0.7); }
+
+  /* ---- animation classes (CONTRACT §4.3) -------------------------------- */
+  .argus-anim-float {
+    animation: argus-float 4s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .argus-anim-bubble-pop {
+    transform-origin: 50% 100%;
+    animation: argus-bubble-pop 240ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  }
+
+  /* apply to a container holding three child <span>s; an EMPTY element gets
+     a text-based fallback ". .. ..." */
+  .argus-anim-thinking-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    vertical-align: middle;
+  }
+  .argus-anim-thinking-dots > * {
+    width: 4px;
+    height: 4px;
+    border-radius: 9999px;
+    background-color: currentColor;
+    animation: argus-thinking-dot 1.1s ease-in-out infinite;
+  }
+  .argus-anim-thinking-dots > *:nth-child(2) { animation-delay: 0.18s; }
+  .argus-anim-thinking-dots > *:nth-child(3) { animation-delay: 0.36s; }
+  .argus-anim-thinking-dots:empty::after {
+    content: ".";
+    animation: argus-thinking-text 1.1s steps(1, end) infinite;
+  }
+
+  .argus-anim-spawn {
+    animation: argus-spawn 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    transform-origin: 50% 100%;
+  }
+
+  .argus-anim-evict {
+    animation: argus-evict 700ms ease-in both;
+    transform-origin: 50% 60%;
+    pointer-events: none;
+  }
+
+  /* overlay scan line; the host gets position:relative + overflow:hidden
+     (override with Tailwind `absolute` etc. if needed) */
+  .argus-anim-load-scan {
+    position: relative;
+    overflow: hidden;
+  }
+  .argus-anim-load-scan::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 70%,
+      rgba(245, 158, 11, 0.18) 94%,
+      rgba(245, 158, 11, 0.95) 99%,
+      rgba(255, 237, 190, 1) 100%
+    );
+    animation: argus-load-scan 1.4s linear infinite;
+    will-change: transform, opacity;
+  }
+
+  /* glow ring (opacity pulse). Colour via --argus-glow (default cyan) */
+  .argus-anim-slot-glow {
+    position: relative;
+  }
+  .argus-anim-slot-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow:
+      0 0 0 1px var(--argus-glow, rgba(34, 211, 238, 0.75)),
+      0 0 18px 2px var(--argus-glow, rgba(34, 211, 238, 0.55));
+    animation: argus-slot-glow 1.8s ease-in-out infinite;
+  }
+
+  .argus-anim-alert-shake {
+    animation: argus-alert-shake 420ms ease-in-out both;
+  }
+
+  /* SVG edges: dashes travel along the stroke. Period = dash + gap (default 14). */
+  .argus-anim-flow-dash {
+    stroke-dasharray: 6 8;
+    animation: argus-flow-dash 0.9s linear infinite;
+  }
+
+  /* SVG <circle>/<g> packet; see keyframe comment for the CSS-variable API */
+  .argus-anim-pulse-packet {
+    animation: argus-pulse-packet var(--argus-pkt-dur, 700ms) ease-in-out both;
+    transform-box: fill-box;
+    transform-origin: center;
+    filter: drop-shadow(0 0 4px var(--argus-pkt-color, #22d3ee));
+  }
+
+  .argus-anim-stamp-in {
+    animation: argus-stamp-in 320ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+    transform-origin: center;
+  }
+
+  /* ---- ThoughtBubble chrome (used by components/agents/ui/ThoughtBubble) - */
+  .argus-bubble {
+    --argus-bubble-accent: var(--argus-cyan);
+    --argus-bubble-tail-x: 50%; /* override from a parent to point at headAnchor */
+    position: relative;
+    max-width: 260px;
+    width: fit-content;
+    border: 1px solid var(--argus-bubble-accent);
+    border-radius: 12px;
+    background: rgba(15, 23, 41, 0.82);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 0 14px -4px var(--argus-bubble-accent), inset 0 0 16px -10px var(--argus-bubble-accent);
+    color: var(--argus-text);
+  }
+  .argus-bubble::after {
+    content: "";
+    position: absolute;
+    left: var(--argus-bubble-tail-x);
+    bottom: -6px;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    transform: rotate(45deg);
+    background: rgba(15, 23, 41, 0.95);
+    border-right: 1px solid var(--argus-bubble-accent);
+    border-bottom: 1px solid var(--argus-bubble-accent);
+  }
+  .argus-bubble[data-kind="vlm"]    { --argus-bubble-accent: var(--argus-violet); }
+  .argus-bubble[data-kind="verify"] { --argus-bubble-accent: var(--argus-green); }
+  .argus-bubble[data-kind="search"] { --argus-bubble-accent: var(--argus-cyan); }
+  .argus-bubble[data-kind="infer"]  { --argus-bubble-accent: rgba(34, 211, 238, 0.55); }
+  .argus-bubble[data-kind="idle"]   { --argus-bubble-accent: #3a4a6b; opacity: 0.65; box-shadow: none; }
+}
+
+/* ==========================================================================
+   prefers-reduced-motion: instant state changes + static glow
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .argus-anim-float,
+  .argus-anim-bubble-pop,
+  .argus-anim-spawn,
+  .argus-anim-alert-shake,
+  .argus-anim-flow-dash,
+  .argus-anim-stamp-in {
+    animation: none !important;
+  }
+
+  .argus-anim-stamp-in { transform: rotate(var(--argus-stamp-rot, -8deg)); }
+
+  .argus-anim-thinking-dots > * { animation: none !important; opacity: 0.7; }
+  .argus-anim-thinking-dots:empty::after { animation: none !important; content: "..."; }
+
+  /* final state of an eviction = gone */
+  .argus-anim-evict { animation: none !important; opacity: 0; transform: scale(0.72); }
+
+  /* static scan line parked mid-box */
+  .argus-anim-load-scan::after { animation: none !important; transform: translateY(-50%); opacity: 0.8; }
+
+  /* static glow */
+  .argus-anim-slot-glow::before { animation: none !important; opacity: 0.8; }
+
+  .argus-anim-alert-shake { box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.7); }
+
+  /* packet is shown at its destination, no travel */
+  .argus-anim-pulse-packet {
+    animation: none !important;
+    opacity: 0.9;
+    transform: translate(var(--argus-pkt-x1, 0px), var(--argus-pkt-y1, 0px));
+  }
+
+  .animate-ping, .animate-pulse, .animate-spin { animation: none !important; }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  body {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+  }
+}
